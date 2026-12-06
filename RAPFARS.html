@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10091b">
+<title>RAPFARS | Persian Rap</title>
+<style>
+:root{--bg:#0d0815;--panel:#191126;--panel2:#241633;--purple:#a56aff;--pink:#d16aff;--muted:#b5a5c5;--white:#faf6ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#422064 0,transparent 38%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;color:white;background:linear-gradient(135deg,var(--purple),var(--pink));padding:11px 16px;border-radius:12px;font-weight:bold}button.secondary{background:#30213f;border:1px solid #49345e}button:disabled{opacity:.55;cursor:not-allowed}
+header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#100a19ed;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #ffffff12}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:#bd83ff}.nav{display:flex;gap:20px;color:#c9b8da;font-size:14px}.nav a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:auto;padding:28px 20px 145px}.hero{padding:34px;border-radius:26px;background:linear-gradient(110deg,#30154f,#171023 65%);border:1px solid #7143a044;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,58px);margin:0 0 12px}.hero h1 b{color:#c28cff}.hero p{color:#c5b4d5;line-height:1.9;max-width:560px}.hero-art{font-size:100px;filter:drop-shadow(0 0 30px #a24cff);padding:10px 35px}
+section{margin-top:34px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-head h2{font-size:22px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.card{background:var(--panel);padding:15px;border:1px solid #ffffff0d;border-radius:18px;min-width:0}.cover{height:125px;border-radius:14px;background:linear-gradient(135deg,#47236b,#21132e 60%,#a348b9);display:grid;place-items:center;font-size:42px;margin-bottom:12px}.card strong{display:block;margin-bottom:6px}.sub{color:var(--muted);font-size:12px}.rank{color:#c997ff;font-size:13px;font-weight:bold}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.tool{background:var(--panel);border:1px solid #ffffff12;border-radius:20px;padding:20px}.tool h3{margin:0 0 10px}.tool p{font-size:13px;color:#b9a9c8;line-height:1.8}.drop{border:1px dashed #8057a5;border-radius:14px;padding:18px;text-align:center;margin:12px 0;color:#d9c8e8;background:#211431}
+input[type=text],input[type=file]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid #4a365d;background:#100b18;color:white;outline:none}
+.searchrow{display:flex;gap:10px}.searchrow input{flex:1}
+.artistlist{display:flex;flex-wrap:wrap;gap:9px}.artist{background:#261936;border:1px solid #49305f;padding:9px 13px;border-radius:30px;font-size:13px;color:#e8d9f5}
+.player{position:fixed;bottom:0;left:0;right:0;background:#160f20f5;backdrop-filter:blur(18px);border-top:1px solid #ffffff20;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:8}.trackname{font-weight:bold}.player small{color:var(--muted)}audio{width:min(420px,45vw);height:34px}
+.note{border-right:3px solid #b77aff;padding:10px 13px;background:#241633;border-radius:9px;color:#d9c9e8;font-size:12px;line-height:1.8}
+#results,#uploads{margin-top:12px;color:#d8c6e8;font-size:13px;line-height:2}.trackrow{padding:10px 0;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center;gap:10px}
+footer{text-align:center;color:#756783;font-size:12px;padding:30px}
+@media(max-width:650px){.nav{display:none}.hero{padding:23px}.hero-art{font-size:60px;padding:0}.player{flex-wrap:wrap}.player audio{width:100%}.wrap{padding-inline:14px}}
+</style></head>
+<body>
+<header><div class="logo">RAP<span>FARS</span></div><nav class="nav"><a href="#chart">چارت</a><a href="#artists">رپرها</a><a href="#studio">استودیو</a><a href="#upload">آپلود</a></nav><button class="secondary" onclick="focusSearch()">جستجو　Ctrl+Shift+F</button></header>
+<main class="wrap">
+<div class="hero"><div><div class="rank">پلتفرم موسیقی رپ فارسی</div><h1>صدای رپ فارسی،<br><b>بی‌مرز و مستقل.</b></h1><p>آهنگ‌های خودت رو اضافه کن، متن آهنگ رو جستجو کن و از ابزارهای موسیقی استفاده کن.</p><button onclick="document.querySelector('#upload').scrollIntoView({behavior:'smooth'})">آپلود آهنگ خودم　＋</button></div><div class="hero-art">♫</div></div>
+<section id="chart"><div class="section-head"><h2>🔥 چارت آهنگ‌های رپ فارسی</h2><span class="hint">فهرست نمونه؛ هنوز چارت زنده نیست</span></div><div class="cards" id="topSongs"></div><div class="note" style="margin-top:12px">این ۵ مورد صرفاً نمونهٔ نمایشی‌اند و رتبه‌بندی واقعیِ شنوندهٔ روزانه نیستند. برای نمایش آمار معتبر و به‌روز باید منبع آماری یا API مجاز به سایت وصل شود.</div></section>
+<section id="studio"><div class="section-head"><h2>🎛 ابزارهای موسیقی</h2><span class="hint">ابزارهای RAPFARS</span></div><div class="tools">
+<div class="tool"><h3>🎙 حذف صدای خواننده</h3><p>فایل آهنگت رو انتخاب کن. نسخهٔ GitHub Pages فقط HTML است؛ پردازش واقعی جداسازی وکال به مدل صوتی سنگین یا سرویس سرور نیاز دارد.</p><label class="drop" style="display:block;cursor:pointer">انتخاب فایل صوتی<input id="stemFile" type="file" accept="audio/*" hidden></label><div id="stemStatus" class="hint">هنوز فایلی انتخاب نشده.</div><button class="secondary" style="margin-top:12px" onclick="document.querySelector('#stemFile').click()">انتخاب آهنگ</button></div>
+<div class="tool"><h3>📝 پیدا کردن متن آهنگ</h3><p>نام آهنگ و خواننده رو وارد کن؛ جستجو در Genius باز می‌شه. نمایش متن کامل ترانه‌های دارای حق نشر به مجوز و API مناسب نیاز داره.</p><input id="lyricQuery" type="text" placeholder="نام آهنگ — نام رپر"><button style="margin-top:12px" onclick="searchLyrics()">جستجو در Genius</button><div id="lyricStatus" class="hint" style="margin-top:10px"></div></div>
+</div></section>
+<section id="upload"><div class="section-head"><h2>☁️ آپلود آهنگ‌های خودت</h2><span class="hint">ذخیره در همین مرورگر</span></div><div class="tool"><p>فقط فایل‌هایی رو اضافه کن که مالک اون‌ها هستی یا اجازهٔ انتشارشون رو داری. فایل‌ها روی دستگاه خودت می‌مونن و برای همهٔ کاربران سایت منتشر نمی‌شن.</p><input id="uploadFile" type="file" accept="audio/*" multiple><div id="uploads" class="hint">هنوز آهنگی اضافه نشده.</div></div></section>
+<section id="artists"><div class="section-head"><h2>🎤 رپرهای فارسی و آرشیو آهنگ‌ها</h2><span class="hint">برای هر هنرمند، آثار در سرویس‌های موسیقی جستجو می‌شوند</span></div>
+<div class="note" style="margin-bottom:14px">به‌جای کپی‌کردن فایل‌های دارای حق نشر، دکمهٔ «آهنگ‌ها» فهرست آثار هر هنرمند را در سرویس موسیقی باز می‌کند. فهرست کامل همهٔ آهنگ‌های همهٔ رپرها بسیار بزرگ و دائماً در حال تغییر است؛ این صفحه به آرشیوهای بیرونی متصل می‌شود.</div>
+<input id="artistFilter" type="text" placeholder="جستجوی نام رپر..." oninput="filterArtists()" style="margin-bottom:14px">
+<div class="artistlist" id="artistList"></div>
+<div style="margin-top:16px"><a href="https://farsichart.com/rap" target="_blank" rel="noopener" style="color:#c99cff">مشاهدهٔ چارت و آرشیو رپ فارسی در FarsiChart ↗</a></div></section>
+<section><div class="section-head"><h2>🔎 جستجو در RAPFARS</h2><span class="hint">Ctrl + Shift + F</span></div><div class="searchrow"><input id="searchBox" type="text" placeholder="اسم آهنگ یا رپر رو بنویس..."><button onclick="runSearch()">جستجو</button></div><div id="results"></div></section>
+<footer>RAPFARS · POURIYA ADMIN · Persian Rap Hub</footer>
+</main>
+<div class="player"><div><div class="trackname" id="nowTitle">هنوز آهنگی پخش نمی‌شود</div><small id="nowArtist">یک فایل از دستگاهت انتخاب کن</small></div><audio id="audioPlayer" controls></audio></div>
+<script>
+const songs=[["نمونه آهنگ ۱","هنرمند نمونه","چارت نمونه"],["نمونه آهنگ ۲","هنرمند نمونه","چارت نمونه"],["نمونه آهنگ ۳","هنرمند نمونه","چارت نمونه"],["نمونه آهنگ ۴","هنرمند نمونه","چارت نمونه"],["نمونه آهنگ ۵","هنرمند نمونه","چارت نمونه"]];
+const artists=["حسین تی‌ام","بیگ شگی","تتلو","هیچکس","رضا پیشرو","یاس","شایع","بهزاد لیتو","کوروش","آرتا","سیجل","سپهر خلسه","مهراد هیدن","زدبازی","عرفان","شاهین نجفی","حصین","پوتک","فدایی","قاف","علی سورنا","جیدال","021kid","اشکان کاگان","دورچی","سجاد شاهی","حسام تی‌ام","متین فتاحی","علی گرامی","شایان یو","بیبال","آرمین زارعی","امیر خلوت","پوبون","جاستینا","سوگند","سهراب ام‌جی","بهرام","پیشرو","فرشاد","هیپ‌هاپولوژیست","چرسی","پوری","یونگ سوددن","شاپور","بنگرد","هودادک۴","امین تی‌جی","ویناک","مهیار","دکاموند","علیرضا جی‌جی","ایسم","د دان","سامی لو","اکتاو","حسن بابا","روبیک‌دیس","آرون","پاپابویز","داراب","طه","گدال","مسلک","مازیار جلالی","آرمین زارعی","دی‌جی ال","سامی‌لون","رها","مورشاهین","بهزاد پاگانی","کچی بیتز"];
+function artistCard(a){const q=encodeURIComponent(a+" Persian rapper");const sp="https://open.spotify.com/search/"+encodeURIComponent(a);const yt="https://www.youtube.com/results?search_query="+q;return `<span class="artist" style="display:inline-flex;align-items:center;gap:8px">${a}<a href="${sp}" target="_blank" rel="noopener" style="color:#d8baff;text-decoration:none">Spotify</a><a href="${yt}" target="_blank" rel="noopener" style="color:#d8baff;text-decoration:none">YouTube</a></span>`}
+document.getElementById('topSongs').innerHTML=songs.map((s,i)=>`<div class="card"><div class="cover">${['♬','🎧','♫','🎙','♪'][i]}</div><span class="rank">#${i+1} · نمونه</span><strong>${s[0]}</strong><div class="sub">${s[1]}</div><div class="sub" style="margin-top:8px">${s[2]}</div></div>`).join('');
+function renderArtists(list=artists){document.getElementById('artistList').innerHTML=list.map(artistCard).join('')}
+function filterArtists(){const q=document.getElementById('artistFilter').value.trim().toLowerCase();renderArtists(artists.filter(a=>a.toLowerCase().includes(q)))}
+renderArtists();
+function focusSearch(){document.getElementById('searchBox').focus();document.getElementById('searchBox').scrollIntoView({behavior:'smooth',block:'center'})}
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();focusSearch()}});
+function searchLyrics(){let q=document.getElementById('lyricQuery').value.trim();if(!q){document.getElementById('lyricStatus').textContent='اول اسم آهنگ یا خواننده رو بنویس.';return}window.open('https://genius.com/search?q='+encodeURIComponent(q),'_blank','noopener');document.getElementById('lyricStatus').textContent='جستجوی Genius در زبانهٔ جدید باز شد.'}
+const audio=document.getElementById('audioPlayer');let currentUrl=null;
+document.getElementById('uploadFile').addEventListener('change',e=>{const files=[...e.target.files];if(!files.length)return;document.getElementById('uploads').innerHTML=files.map((f,i)=>`<div class="trackrow"><span>${escapeHtml(f.name)}</span><button onclick="playLocal(${i})">▶ پخش</button></div>`).join('');window.localFiles=files;});
+window.playLocal=function(i){let f=window.localFiles?.[i];if(!f)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(f);audio.src=currentUrl;audio.play();document.getElementById('nowTitle').textContent=f.name;document.getElementById('nowArtist').textContent='فایل شخصی · فقط در این مرورگر';};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('stemFile').addEventListener('change',e=>{let f=e.target.files[0];if(f)document.getElementById('stemStatus').textContent='فایل «'+f.name+'» انتخاب شد. برای حذف واقعی وکال باید موتور جداسازی صوت به پروژه متصل شود.'});
+function runSearch(){let q=document.getElementById('searchBox').value.trim().toLowerCase();if(!q)return;let found=artists.filter(a=>a.toLowerCase().includes(q));document.getElementById('results').textContent=found.length?'هنرمندان پیدا شده: '+found.join('، '):'در فهرست فعلی نتیجه‌ای پیدا نشد.'}
+</script></body></html>
